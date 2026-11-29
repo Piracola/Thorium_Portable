@@ -1,0 +1,60 @@
+{
+  "release": {
+    "tag_target": "thorium_stable",
+    "tag": "v{thorium_stable_version}",
+    "title": "Thorium {thorium_stable_version}",
+    "body": "自动构建的 Thorium 便携版（x64 / ARM64），集成 Chrome++ 便携化增强组件。\n\n> 安装、更新与常见问题：https://piracola.github.io/ChromiumPortable/thorium/\n\n## 版本\n- Thorium 版本: {thorium_stable_version}\n- Thorium ARM64 版本: {thorium_arm64_version}\n\n## 使用说明\n- 解压到任意目录，双击 `开始.bat` 在解压根目录生成 `Thorium.lnk` 快捷方式。\n- x64 版是 AVX2 构建，需要 2013 年之后的处理器；只支持 SSE3 / SSE4 的老机器请用上游对应构建自行打包。\n- 用户数据保存在与 `Thorium` 文件夹同级的 `Data`、`Cache` 目录，随目录整体移动。\n- 更新时只覆盖 `Thorium` 文件夹即可，`Data` 与 `Cache` 不受影响。\n\n## 文件校验\n| 文件 | 大小 | SHA256 |\n| --- | --- | --- |\n| `{thorium_stable_archive}` | {thorium_stable_size} | `{thorium_stable_sha256}` |\n| `{thorium_arm64_archive}` | {thorium_arm64_size} | `{thorium_arm64_sha256}` |\n\n## 构建信息\n- 构建时间: {date}\n- Chrome++ 版本: {chrome_plus_version}\n- 构建记录: {run_url}\n- 上游: https://github.com/gz83/thorium\n"
+  },
+  "targets": {
+    "thorium_stable": {
+      "name": "Thorium",
+      "display_name": "Thorium",
+      "output_dir": "Thorium",
+      "architecture": "x64",
+      "env_prefix": "THORIUM_STABLE",
+      "provider": {
+        "type": "github_release",
+        "repo": "gz83/thorium",
+        "channel": "stable",
+        "version_source": "asset",
+        "asset_pattern": "^Thorium_AVX2_(?P<version>[\\d.]+)\\.zip$"
+      },
+      "layout": "auto",
+      "chrome_plus_dir": "chrome++",
+      "ini_location": "app_root",
+      "version_dll_location": "app_root",
+      "start_script": "开始.bat",
+      "archive_name": "Thorium_Portable_x64_{version}_{date}.7z",
+      "release": {
+        "asset_match": "^Thorium_Portable_x64_[0-9]+\\.",
+        "asset_match_mode": "regex",
+        "version_pattern": "Thorium\\s*版本[:：]\\s*(\\d+\\.\\d+\\.\\d+\\.\\d+)"
+      }
+    },
+    "thorium_arm64": {
+      "name": "Thorium",
+      "display_name": "Thorium ARM64",
+      "output_dir": "Thorium",
+      "architecture": "arm64",
+      "env_prefix": "THORIUM_ARM64",
+      "provider": {
+        "type": "github_release",
+        "repo": "gz83/thorium",
+        "channel": "stable",
+        "version_source": "asset",
+        "asset_pattern": "^Thorium_ARM64_(?P<version>[\\d.]+)\\.zip$"
+      },
+      "layout": "auto",
+      "chrome_plus_dir": "chrome++",
+      "ini_location": "app_root",
+      "version_dll_location": "app_root",
+      "start_script": "开始.bat",
+      "archive_name": "Thorium_Portable_arm64_{version}_{date}.7z",
+      "release": {
+        "asset_match": "^Thorium_Portable_arm64_[0-9]+\\.",
+        "asset_match_mode": "regex",
+        "version_pattern": "Thorium ARM64\\s*版本[:：]\\s*(\\d+\\.\\d+\\.\\d+\\.\\d+)"
+      }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+name: Thorium Portable Build
+
+on:
+  workflow_dispatch:
+    inputs:
+      builder_ref:
+        description: ChromiumPortable engine release tag.
+        required: false
+        default: v2
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    permissions:
+      contents: write
+    uses: Piracola/ChromiumPortable/.github/workflows/portable-browser.yml@main
+    with:
+      builder-repository: Piracola/ChromiumPortable
+      builder-ref: ${{ github.event.inputs.builder_ref || 'v2' }}
+      config: browser.json
+      targets: thorium_stable,thorium_arm64
+      artifact-name: Thorium-Portable-Builds
+      pre-check-command: node scripts/test-config.cjs
+      artifact-retention-days: 15
